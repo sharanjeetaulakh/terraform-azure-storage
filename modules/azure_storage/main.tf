@@ -11,16 +11,16 @@ resource "azurerm_storage_account" "storage_account" {
 resource "azurerm_storage_container" "container" {
   for_each = var.containers
 
-  name                   = each.value.name
-  storage_account_id     = data.azurerm_storage_account.storage_account[each.value.storage_key].id
-  container_access_type  = each.value.container_access_type
+  name                  = each.value.name
+  storage_account_id    = azurerm_storage_account.storage_account[each.value.storage_key].id
+  container_access_type = each.value.container_access_type
 }
 
 resource "azurerm_storage_blob" "blob" {
   for_each = var.blobs
 
   name                 = each.value.name
-  storage_container_id = data.azurerm_storage_container.container[each.value.container_key].id
+  storage_container_id = azurerm_storage_container.container[each.value.container_key].id
   type                 = each.value.type
   source               = each.value.source
 }
