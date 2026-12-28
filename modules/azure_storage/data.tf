@@ -1,18 +1,13 @@
-
 data "azurerm_storage_account" "storage_account" {
-  for_each = var.containers
-  name                = each.value.storage_account_name
-  resource_group_name = each.value.resource_group_name
-}
+  for_each = var.storage_accounts
 
-data "azurerm_storage_account" "storage_account" {
-  for_each = var.blobs
-  name                = each.value.storage_account_name
+  name                = each.value.name
   resource_group_name = each.value.resource_group_name
 }
 
 data "azurerm_storage_container" "container" {
   for_each = var.blobs
-  name                 = each.value.container_name
-  storage_account_id   = data.azurerm_storage_account.storage_account[each.key].id
+
+  name               = each.value.container_name
+  storage_account_id = data.azurerm_storage_account.storage_account[each.value.storage_key].id
 }

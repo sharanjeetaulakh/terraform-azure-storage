@@ -13,10 +13,9 @@ resource "azurerm_storage_account" "storage_account" {
 resource "azurerm_storage_container" "container" {
   for_each = var.containers
   name                  = each.value.name
-  storage_account_id    = data.azurerm_storage_account.storage_account[each.key].id
+  storage_account_id    = data.azurerm_storage_account.storage_account[each.value.storage_key].id
   container_access_type = each.value.container_access_type
 }
-
 
 
 resource "azurerm_storage_blob" "blob" {
