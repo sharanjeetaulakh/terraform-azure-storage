@@ -1,84 +1,115 @@
-# Terraform Azure Storage
+# Azure Storage – Terraform Module
 
-Reusable Terraform implementation for provisioning and managing Azure Storage infrastructure using Infrastructure as Code (IaC).
+This repository provides a reusable Terraform module to provision and manage Azure Storage infrastructure using Infrastructure as Code (IaC).
 
-## Overview
+The module supports Storage Accounts, Blob Containers, and Blob resources through configurable variables and environment-specific `.tfvars` files.
 
-This repository contains Terraform configurations for deploying Azure Storage Accounts, Blob Containers, and Blob Storage resources through reusable and modular infrastructure code.
+## Infrastructure Resources
 
-Environment-specific configurations can be maintained independently based on project requirements.
-
-## Azure Resources
-
-| Resource | Terraform Resource |
-|---|---|
-| Storage Account | `azurerm_storage_account` |
-| Storage Container | `azurerm_storage_container` |
-| Storage Blob | `azurerm_storage_blob` |
+- **Azure Storage Account** – Creates configurable storage accounts.
+- **Azure Storage Container** – Provisions blob containers with configurable access levels.
+- **Azure Storage Blob** – Creates and manages blob objects.
 
 ## Repository Structure
 
 ```text
 terraform-azure-storage/
 │
-├── modules/
-│   └── azurerm_storage/
-│       ├── storage_account.tf
-│       ├── container.tf
-│       ├── blob.tf
-│       ├── variable.tf
-│       └── output.tf
-│
-├── environment/
+├── environments/
 │   ├── dev/
-│   ├── qa/
-│   └── prod/
+│   │   ├── data.tf
+│   │   ├── main.tf
+│   │   ├── variable.tf
+│   │   └── dev.tfvars
+│   │
+│   └── qa/
+│       ├── data.tf
+│       ├── main.tf
+│       ├── variable.tf
+│       └── qa.tfvars
 │
-├── .gitignore
+├── modules/
+│   └── azure_storage/
+│       ├── data.tf
+│       ├── main.tf
+│       └── variable.tf
+│
 └── README.md
 ```
 
-## Deployment Workflow
+## Module Features
 
-1. Configure Azure authentication.
-2. Navigate to the required environment directory.
-3. Update environment-specific variable values.
-4. Initialize Terraform.
-5. Validate the configuration.
-6. Review the execution plan.
-7. Deploy Azure Storage infrastructure.
+- Reusable and configurable Terraform module.
+- Multiple Storage Account provisioning using `for_each`.
+- Blob Container management.
+- Blob object management.
+- Environment-based configuration.
+- Separate Dev and QA environments.
+- User-defined infrastructure through `.tfvars` files.
+- No project-specific resource configuration hardcoded in the module.
+
+## Configuration
+
+Define infrastructure values in the respective environment `.tfvars` file.
+
+Users can customize:
+
+- Storage Account name and location.
+- Account tier and replication type.
+- Container name and access type.
+- Blob name, type, and source file path.
+
+The module can be reused across different projects and environments by changing only the configuration values.
+
+## Deployment
+
+Navigate to the required environment directory.
+
+**Development Environment**
 
 ```bash
+cd environments/dev
 terraform init
-terraform fmt -recursive
 terraform validate
-terraform plan
-terraform apply
+terraform plan -var-file="dev.tfvars"
+terraform apply -var-file="dev.tfvars"
 ```
 
-## Technology Stack
+**QA Environment**
+
+```bash
+cd environments/qa
+terraform init
+terraform validate
+terraform plan -var-file="qa.tfvars"
+terraform apply -var-file="qa.tfvars"
+```
+
+## Prerequisites
+
+- Microsoft Azure subscription.
+- Terraform CLI installed.
+- AzureRM Terraform provider.
+- Authenticated Azure account with appropriate permissions.
+- Required local blob source files.
+
+## Best Practices
+
+- Keep reusable infrastructure logic inside the modules directory.
+- Maintain separate configurations for each environment.
+- Store environment-specific values in `.tfvars` files.
+- Avoid committing credentials and sensitive information.
+- Use private containers unless public access is required.
+- Review Terraform plans before applying changes.
+
+## Technologies Used
 
 - Microsoft Azure
 - Terraform
 - AzureRM Provider
 - Infrastructure as Code (IaC)
-- Git and GitHub
+- Git & GitHub
 
-## Best Practices
+## Author
 
-- Use reusable Terraform modules.
-- Maintain separate environment configurations.
-- Use variables for resource customization.
-- Follow Azure naming conventions.
-- Enable appropriate storage security settings.
-- Protect storage access keys and sensitive values.
-- Use remote state management.
-- Never commit Terraform state files or secrets.
-
-## Objective
-
-To provision scalable, secure, and reusable Azure Storage infrastructure using Terraform, supporting consistent deployments across multiple environments.
-
----
-
-**Maintained by:** [@sharanjeetaulakh](https://github.com/sharanjeetaulakh)
+**Sharanjeet Kaur**
